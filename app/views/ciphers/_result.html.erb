@@ -1,0 +1,35 @@
+<div class="card">
+  <h2>Hasil</h2>
+  <p class="hint">
+    Cipher: <%= cipher.to_s.titleize %>
+    &nbsp;&middot;&nbsp;
+    Mode: <%= mode == :encrypt ? "Enkripsi" : "Dekripsi" %>
+    <% if download_size.to_i.positive? %>
+      &nbsp;&middot;&nbsp;
+      Ukuran unduhan: <%= number_to_human_size(download_size) %>
+    <% end %>
+  </p>
+
+  <% if metadata.present? && metadata[:original_name].present? %>
+    <p class="hint">
+      File asal: <strong><%= metadata[:original_name] %></strong>
+      <% if metadata[:original_type].present? %>
+        (<%= metadata[:original_type] %>)
+      <% end %>
+    </p>
+  <% end %>
+
+  <label><%= mode == :encrypt ? "Cipherteks" : "Plainteks" %> (Base64)</label>
+  <textarea class="result-text" readonly spellcheck="false"><%= base64 %></textarea>
+
+  <% if preview_text.present? %>
+    <label>Pratinjau Teks</label>
+    <textarea class="result-text" readonly spellcheck="false"><%= preview_text %></textarea>
+  <% end %>
+
+  <div style="margin-top:12px">
+    <a class="btn" download="<%= download_filename %>" href="<%= download_href %>">
+      Unduh <%= mode == :encrypt ? "Cipher" : "File" %>
+    </a>
+  </div>
+</div>
